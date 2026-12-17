@@ -20,7 +20,7 @@ Open a new shell after setup. Bootstrap expects a real directory at
 | Command | What it does |
 | --- | --- |
 | `bash bootstrap.sh` | Installs [core tools](Brewfile.core) for the terminal, Git, Neovim and development, sets up Oh My Zsh and tmux plugins, then links the dotfiles and custom theme. |
-| `bash bootstrap.sh --all` | Includes the core tools plus the [full setup](Brewfile), including Mole, Codex CLI, Ladybird, desktop apps, fonts and MacTeX. |
+| `bash bootstrap.sh --all` | Includes the core tools plus the [full setup](Brewfile), including Mole, Codex CLI, Codex desktop (ChatGPT.app), Ladybird, fonts and MacTeX. |
 | `bash bootstrap.sh --check` | Runs a Stow dry run using the installed GNU Stow. It previews links and conflicts without installing packages or changing files. |
 
 Follow the [Neovim setup](.config/nvim/README.md) for parsers, linters and Skim.
@@ -43,7 +43,7 @@ private interactive shell settings in `~/.zshrc.local` on that Mac.
 ## Homebrew packages
 
 Use `bash bootstrap.sh --all` directly for a full setup. Both install commands
-pass `--no-upgrade` to Homebrew. The full setup keeps standalone copies of IINA,
+pass `--no-upgrade` to Homebrew. The full setup keeps standalone copies of ChatGPT, IINA,
 Keka, Raycast, Shottr and Spotify in `/Applications` and installs missing ones.
 
 To check for missing packages without installing them, run the command for

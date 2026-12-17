@@ -20,7 +20,9 @@ brew "luarocks"
 brew "opencode"
 brew "openjdk"
 brew "tree-sitter"
-cask "codex"
+cask "codex" # CLI
+# Codex desktop ships as ChatGPT.app.
+cask "chatgpt" unless File.directory?("/Applications/ChatGPT.app") && !(HOMEBREW_PREFIX/"Caskroom/chatgpt").directory?
 cask "sf-symbols"
 cask "utm"
 

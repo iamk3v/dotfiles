@@ -34,8 +34,8 @@ return {
         Lua = {
           workspace = {
             library = {
-              [vim.env.VIMRUNTIME] = true,
-              [vim.fn.stdpath("config") .. "/lua"] = true,
+              vim.env.VIMRUNTIME,
+              vim.fn.stdpath("config") .. "/lua",
             },
           },
           diagnostics = { globals = { "vim" } },
@@ -66,14 +66,9 @@ return {
         end
       end,
     })
-    vim.api.nvim_create_autocmd("CursorHold", {
-      group = group,
-      callback = function(event)
-        local line = vim.api.nvim_win_get_cursor(0)[1] - 1
-        if #vim.diagnostic.get(event.buf, { lnum = line }) > 0 then
-          vim.diagnostic.open_float({ bufnr = event.buf, scope = "line", focusable = false })
-        end
-      end,
+    vim.diagnostic.config({
+      virtual_lines = { current_line = true },
+      virtual_text = false,
     })
     vim.api.nvim_create_autocmd("BufWritePre", {
       group = group,

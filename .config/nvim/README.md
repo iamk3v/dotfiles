@@ -36,18 +36,20 @@ stow --no-folding --target="$HOME" .
 nvim ~/.config/nvim/init.lua
 ```
 
-On first launch, Lazy downloads the plugins. Opening a file starts the
-configured LSP installs. Check their progress with `:Mason`, then install
-the linters and parsers you use:
+Lazy downloads plugins on first launch. Opening a file starts the language
+server installs. Check progress with `:Mason`, then run these commands in
+Neovim to install the linters and parsers.
 
 ```vim
 :MasonInstall ruff mypy yamllint cpplint
-:TSInstall bash c cpp css go html javascript json latex lua markdown python tsx typescript yaml
+:TSInstall bash bibtex c cpp css csv git_config gitattributes gitignore go
+:TSInstall html javascript json latex lua markdown markdown_inline
+:TSInstall powershell python ruby sql ssh_config toml tsv typescript vim vimdoc yaml
 ```
 
-Reopen files after installing parsers. For HTML with inline scripts and styles,
-install all three parsers: `html`, `javascript`, and `css`. Use
-`:checkhealth vim.lsp` from a code buffer to see whether its server attached.
+For React with TypeScript, also run `:TSInstall tsx`. Reopen files after
+installing parsers. Use `:checkhealth vim.lsp` in a code buffer to check
+which servers attached.
 Lua linting uses Homebrew's Luacheck. If a stale Mason copy shadows it, run
 `:MasonUninstall luacheck` and restart Neovim.
 

@@ -25,6 +25,21 @@ Open a new shell after setup. Bootstrap expects a real directory at
 
 Follow the [Neovim setup](.config/nvim/README.md) for parsers, linters and Skim.
 
+## Git and GitHub
+
+On a new Mac, replace the placeholders with your commit name and email,
+then sign in to GitHub over HTTPS.
+
+```sh
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+gh auth login --hostname github.com --git-protocol https
+gh auth setup-git --hostname github.com
+gh auth status
+```
+
+Keep your Git identity and credentials outside the repo.
+
 ## Existing files
 
 Bootstrap installs GNU Stow if needed and checks for conflicts before installing

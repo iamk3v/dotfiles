@@ -1,9 +1,18 @@
 # Aliases
 alias tls='tmux ls'
-alias fvim="rg --files --hidden | fzf --border-label='[ File search ]' --preview 'bat --style=numbers --color=always --line-range :100 {}' | xargs nvim "
 alias ls="eza --long --color=always --icons=always --no-user"
 alias ff='fastfetch'
 alias lg='lazygit'
+
+# File search
+fvim() {
+  local file
+  file=$(fd -H -t f -E .git |
+    fzf --border-label='[ File search ]' \
+        --preview 'bat --style=numbers --color=always --line-range :100 -- {}'
+  ) || return
+  [[ -n "$file" ]] && nvim -- "$file"
+}
 
 # Navigation
 alias dotfiles='cd ~/git/dotfiles'

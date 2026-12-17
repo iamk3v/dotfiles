@@ -1,9 +1,25 @@
-.git
-.gitconfig
-.gitignore
-.DS_Store
-.config/neofetch
-.config/kitty
+# Repository files
+\.git
+\.gitignore
+\.gitattributes
+\.gitconfig
+README\.md
+CHANGELOG\.md
+LICENSE
+Brewfile
+Brewfile\.core
+bootstrap\.sh
 omz-conf
-README.md
-.config/nvim/README.md
+
+# Local files
+\.DS_Store
+.*\.log
+.*\.sw[op]
+\.env(?:\..*)?
+.*\.(?:key|pem)
+\.zshrc\.local
+\.zprofile\.local
+node_modules
+
+# Keep in sync with the application list in .gitignore
+\.config/(?!(?:aerospace|fastfetch|ghostty|kitty|neofetch|nvim|yazi)(?:/|$))[^/]+

@@ -1,6 +1,13 @@
 # Neovim on macOS
 
-Use Neovim 0.12. With Homebrew installed, run `xcode-select --install` if
+Tested with Neovim 0.13 on macOS. See the [changelog](CHANGELOG.md) for new shortcuts.
+
+Both [bootstrap modes](../../README.md) install the [core tools](../../Brewfile.core).
+After either install, skip to **First launch**.
+
+## Manual setup
+
+With Homebrew installed, run `xcode-select --install` if
 you don't already have Apple's command-line tools, then install the tools
 used by this config.
 
@@ -8,16 +15,26 @@ used by this config.
 brew install stow git neovim tree-sitter-cli node go python ripgrep fd luacheck
 ```
 
-From the dotfiles repo:
+From the repo root, preview which files Stow would link and check for conflicts
+without changing anything (equivalent to `bash bootstrap.sh --check`).
 
 ```sh
-stow --simulate --verbose --target="$HOME" .
-stow --target="$HOME" .
-nvim .config/nvim/init.lua
+cd ~/git/dotfiles
+stow --simulate --verbose --no-folding --target="$HOME" .
 ```
 
-Stow links the whole dotfiles repo. Back up or merge any existing files that
-Stow reports as conflicts.
+Once any conflicts are resolved, run this to link individual files from the
+whole repo into your home directory while keeping directories like `~/.config` local.
+
+```sh
+stow --no-folding --target="$HOME" .
+```
+
+## First launch
+
+```sh
+nvim ~/.config/nvim/init.lua
+```
 
 On first launch, Lazy downloads the plugins. Opening a file starts the
 configured LSP installs. Check their progress with `:Mason`, then install
@@ -35,6 +52,9 @@ Lua linting uses Homebrew's Luacheck. If a stale Mason copy shadows it, run
 `:MasonUninstall luacheck` and restart Neovim.
 
 ## LaTeX and Skim
+
+If you used `bash bootstrap.sh --all`, MacTeX and Skim are already included.
+For a core or manual setup, install them with Homebrew.
 
 ```sh
 brew install --cask mactex-no-gui skim

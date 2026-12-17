@@ -1,6 +1,12 @@
-eval "$(/opt/homebrew/bin/brew shellenv)"
+# Homebrew on Apple Silicon or Intel
+if [[ -x /opt/homebrew/bin/brew ]]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [[ -x /usr/local/bin/brew ]]; then
+    eval "$(/usr/local/bin/brew shellenv)"
+fi
 
-
-# Added by Toolbox App
-export PATH="$PATH:/Users/marius/Library/Application Support/JetBrains/Toolbox/scripts"
-
+toolbox="$HOME/Library/Application Support/JetBrains/Toolbox/scripts"
+if [[ -d "$toolbox" ]]; then
+    path+=("$toolbox")
+fi
+unset toolbox

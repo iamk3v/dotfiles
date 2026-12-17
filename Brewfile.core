@@ -1,0 +1,25 @@
+# Version control and dotfiles
+brew "git"
+brew "gh"
+brew "lazygit"
+brew "stow"
+
+# Terminal
+brew "bat"
+brew "eza"
+brew "fastfetch"
+brew "fd"
+brew "fzf"
+brew "ripgrep"
+brew "tmux"
+brew "yazi"
+brew "zoxide"
+
+# Neovim and development
+brew "go"
+brew "luacheck"
+brew "neovim"
+brew "node"
+brew "pipx"
+brew "python"
+brew "tree-sitter-cli"

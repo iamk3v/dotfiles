@@ -23,11 +23,24 @@ venv
 node_modules
 .sass-cache
 
-# Dotfiles specific
-btop
-htop
-raycast
-texstudio
-wireshark
-configstore
-nvim.log
+# Local state and credentials
+*.log
+*.swp
+*.swo
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.zshrc.local
+.zprofile.local
+
+# Only these applications belong in the repository
+/.config/*
+!/.config/aerospace/
+!/.config/fastfetch/
+!/.config/ghostty/
+!/.config/kitty/
+!/.config/neofetch/
+!/.config/nvim/
+!/.config/yazi/

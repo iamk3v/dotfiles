@@ -12,7 +12,7 @@ you don't already have Apple's command-line tools, then install the tools
 used by this config.
 
 ```sh
-brew install stow git neovim tree-sitter-cli node go python ripgrep fd luacheck
+brew install stow git neovim tree-sitter-cli node go python ripgrep fd luacheck yazi
 ```
 
 From the repo root, preview which files Stow would link and check for conflicts
@@ -52,6 +52,12 @@ installing parsers. Use `:checkhealth vim.lsp` in a code buffer to check
 which servers attached.
 Lua linting uses Homebrew's Luacheck. If a stale Mason copy shadows it, run
 `:MasonUninstall luacheck` and restart Neovim.
+
+## File navigation
+
+`<Space>e` opens Yazi. Press Enter to open a file or `q` to cancel.
+For multiple selections, the first opens and the rest appear in the buffer list.
+Use `-` for Oil or `<Space>ff` for fuzzy search.
 
 ## LaTeX and Skim
 

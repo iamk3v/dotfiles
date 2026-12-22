@@ -17,6 +17,12 @@ return {
           LineNr = { fg = "#DEAFAE", bold = false },
           Visual = { bg = "#515051", fg = "NONE" },
           ColorColumn = { bg = "#515051" },
+          SnacksDashboardHeader = { fg = "#1DF887", bold = true },
+          SnacksDashboardKey = { fg = "#e5c07b" },
+          SnacksDashboardIcon = { fg = "#98c379" },
+          SnacksDashboardFooter = { fg = "#61afef" },
+          SnacksDashboardSpecial = { fg = "#98c379" },
+          SnacksDashboardDesc = { fg = "#abb2bf" },
         }
       end,
     },

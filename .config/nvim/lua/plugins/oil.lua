@@ -18,6 +18,5 @@ return {
 
 		-- Now the plugin is loaded, so you can safely use it
 		vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
-		vim.keymap.set("n", "<leader>th", require("oil").toggle_hidden, { desc = "Toggle hidden files in Oil" })
 	end,
 }

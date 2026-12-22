@@ -48,24 +48,17 @@ return {
     })
 
     local group = vim.api.nvim_create_augroup("UserLsp", { clear = true })
-    local mappings = {
-      { "n", "gd", vim.lsp.buf.definition, "Go to definition" },
-      { "n", "<leader>ws", vim.lsp.buf.workspace_symbol, "Workspace symbol" },
-      { "n", "<leader>vd", vim.diagnostic.open_float, "Show diagnostics" },
-      { "n", "<leader>ca", vim.lsp.buf.code_action, "Code action" },
-      { "n", "<leader>rr", vim.lsp.buf.references, "Find references" },
-      { "n", "<leader>rn", vim.lsp.buf.rename, "Rename symbol" },
-      { "i", "<C-h>", vim.lsp.buf.signature_help, "Signature help" },
-    }
 
     vim.api.nvim_create_autocmd("LspAttach", {
       group = group,
       callback = function(event)
-        for _, map in ipairs(mappings) do
-          vim.keymap.set(map[1], map[2], map[3], { buffer = event.buf, desc = map[4] })
-        end
+        vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = event.buf, desc = "Go to definition" })
+        vim.keymap.set("n", "<leader>ws", vim.lsp.buf.workspace_symbol, {
+          buffer = event.buf, desc = "Workspace symbols",
+        })
       end,
     })
+
     vim.diagnostic.config({
       virtual_lines = { current_line = true },
       virtual_text = false,

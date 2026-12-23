@@ -55,8 +55,9 @@ vim.keymap.set("n", "<leader>sr", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left>
 
 vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Move half page down" })
 vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Move half page up" })
-vim.keymap.set("n", "n", "nzzzv", { desc = "Move to next search result" })     -- Keep cursor on the center of the screen when going to next word in search
-vim.keymap.set("n", "N", "Nzzzv", { desc = "Move to previous search result" }) -- Keep cursor on the center of the screen when going to previous word in search
+-- Center search matches and open any fold hiding them.
+vim.keymap.set("n", "n", "nzzzv", { desc = "Move to next search result" })
+vim.keymap.set("n", "N", "Nzzzv", { desc = "Move to previous search result" })
 
 -- Stay in indent mode
 vim.keymap.set("v", "<", "<gv", { desc = "Indent left" })

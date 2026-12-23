@@ -1,4 +1,4 @@
--- luacheck: globals vim
 globals = {
 	"vim",
 }
+read_globals = { "Snacks" }

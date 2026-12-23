@@ -38,7 +38,11 @@ return {
               vim.fn.stdpath("config") .. "/lua",
             },
           },
-          diagnostics = { globals = { "vim" } },
+          diagnostics = {
+            globals = { "vim" },
+            -- Luacheck already reports unused locals (211).
+            disable = vim.fn.executable("luacheck") == 1 and { "unused-local" } or nil,
+          },
         },
       },
     })
